@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso 04: preparación de un puente de acero</title>
+<style>
+:root{color-scheme:light;--bg:#eef1f2;--panel:#fff;--ink:#17252d;--mute:#53646d;--line:#c5ced2;--ok:#17704a;--bad:#b3361b;--band:#cfe8da}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10181d;--panel:#19242b;--ink:#e6edf0;--mute:#9fb0b9;--line:#34444e;--ok:#5fd09b;--bad:#ff8c70;--band:#1e4535}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}
+h1{margin:.3em 0;border-bottom:8px solid #a85b2a;line-height:1.2}
+section{background:var(--panel);border:1px solid var(--line);padding:4px 16px 14px;margin:14px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:block;font-size:.9rem;color:var(--mute)}
+input[type=text]{width:100%;box-sizing:border-box;padding:6px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+input.e{border:2px solid var(--bad)}
+button{font:inherit;padding:7px 14px;margin:10px 8px 0 0;cursor:pointer}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}td:first-child,th:first-child{text-align:left}
+#res{font-size:1.25rem;font-weight:600}.bad{color:var(--bad)}.ok{color:var(--ok)}
+svg{width:100%;height:auto;fill:var(--ink);font-size:13px}
+.eq{font-family:Cambria,Georgia,serif}
+</style>
+</head>
+<body>
+<main>
+<h1>Preparación de un puente de acero</h1>
+<p>Santo Domingo, infraestructura vial. Estudiante: MACAS MACAS MANUEL FERNANDO.<br>Vigas húmedas con óxido y pintura desprendida. Tarifas didácticas en USD, sin IVA; se excluye la pintura.</p>
+
+<section><h2>Datos de entrada</h2>
+<div class="g" id="com"></div>
+<h3>Oferta A</h3><div class="g" id="oa"></div>
+<label><input type="checkbox" id="va" checked> A cumple limpieza visual Sa 2½</label>
+<h3>Oferta B</h3><div class="g" id="ob"></div>
+<label><input type="checkbox" id="vb" checked> B cumple limpieza visual Sa 2½</label>
+<button id="rst">Restaurar base</button><button id="s55">Simular perfil A = 55 µm</button>
+<p id="err" class="bad" role="alert"></p>
+</section>
+
+<section aria-live="polite"><h2>Resultado</h2><p id="res"></p><div class="t" id="tab"></div></section>
+
+<section><h2>Perfil de anclaje frente a la banda permitida</h2><div id="fig"></div>
+<label>Deslizar perfil A: <output id="oha"></output> µm<input type="range" id="sha" min="20" max="120" step="1" style="width:100%"></label>
+<label>Deslizar perfil B: <output id="ohb"></output> µm<input type="range" id="shb" min="20" max="120" step="1" style="width:100%"></label></section>
+
+<section><h2>Fundamentación física</h2>
+<p>El chorro abrasivo lanza partículas a alta velocidad. Cada una tiene energía cinética E<sub>c</sub> = ½·m·v² (J, con m en kg y v en m/s), que al impactar desprende óxido y pintura y deforma plásticamente el acero. El conjunto de huellas forma el perfil de anclaje.</p>
+<p>El recubrimiento se adhiere por atracción entre moléculas y por anclaje mecánico. La rugosidad aumenta el área real de contacto y da puntos de agarre.</p>
+<ul>
+<li><b>Perfil bajo:</b> menos área y agarre, con mayor riesgo de desprendimiento.</li>
+<li><b>Perfil excesivo:</b> los picos pueden quedar con poca película encima y corroerse primero; además, puede aumentar el consumo de pintura.</li>
+</ul>
+<p>El perfil depende sobre todo del tamaño, forma y dureza del abrasivo, de la presión en la boquilla, de la distancia y del ángulo de impacto. El simulador no predice el perfil a partir de estos factores: es un dato que se mide en obra. Por eso, mover el deslizador no modifica costos, solo la admisibilidad.</p></section>
+
+<section><h2>Ecuaciones y sustitución</h2>
+<div class="eq">
+<p>t [h] = A [m²] / P [m²/h]</p>
+<p>m [kg] = A [m²] × c [kg/m²]</p>
+<p>C<sub>abr</sub> [USD] = m [kg] × p [USD/kg]</p>
+<p>C<sub>eq</sub> [USD] = t [h] × r [USD/h]</p>
+<p>C<sub>cont</sub> [USD] = A [m²] × k [USD/m²]</p>
+<p>C<sub>total</sub> [USD] = C<sub>abr</sub> + C<sub>eq</sub> + C<sub>cont</sub> + C<sub>insp</sub></p>
+<p>Admisible: Sa 2½ cumplida y perfil mínimo ≤ perfil ≤ perfil máximo [µm]</p>
+</div><div id="sub"></div>
+<p>Las horas no se redondean a turnos; solo se redondean los valores mostrados.</p></section>
+
+<section><h2>Comparación y recomendación técnica (escenario base)</h2>
+<div class="t"><table>
+<tr><th>Escenario</th><th>Oferta A</th><th>Oferta B</th><th>Selección</th></tr>
+<tr><td>Base: A = 42 µm, B = 62 µm</td><td>3298,47 (rechazada)</td><td>3994,80</td><td>B</td></tr>
+<tr><td>Simulación: A = 55 µm</td><td>3298,47</td><td>3994,80</td><td>A</td></tr>
+</table></div>
+<p><b>Recomendación: contratar la oferta B, por 3994,80 USD.</b> A es 696,33 USD más barata, pero su perfil de 42 µm está 8 µm bajo el mínimo. Un anclaje insuficiente reduce la adherencia mecánica del recubrimiento y favorece el desprendimiento y el retrabajo.</p>
+<p>Si A demostrara 55 µm, cumpliendo también Sa 2½, pasaría a ser la opción admisible de menor costo y ahorraría 696,33 USD. Ese cambio es hipotético: debe probarse con un área de ensayo, manteniendo abrasivo y parámetros. Si cambiar el perfil exige otro abrasivo, consumo o productividad, hay que recalcular el costo. Si ninguna oferta cumple, la selección se bloquea.</p></section>
+
+<section><h2>Cómo medir el perfil</h2>
+<ol>
+<li>Retirar polvo y residuos, y confirmar la limpieza visual Sa 2½ (ISO 8501-1).</li>
+<li>Usar cinta réplica (ASTM D4417, método C; ISO 8503-5) con un grado que cubra 50 a 75 µm: se bruñe sobre el acero y se lee con micrómetro, descontando el espesor de la película base. Como alternativa, un rugosímetro de profundidad o de palpador.</li>
+<li>Medir en varias zonas representativas (alas, almas, bordes y zonas con corrosión previa), según el plan de inspección. Registrar equipo, ubicación y lecturas.</li>
+<li>Aceptar según el criterio de la especificación. Un promedio no debe ocultar zonas fuera de rango.</li>
+</ol>
+<p><b>Por qué no basta la limpieza visual:</b> Sa 2½ evalúa cuánto óxido, cascarilla y pintura quedan a la vista. No mide la altura de la rugosidad ni detecta sales solubles. Dos superficies de igual aspecto pueden tener perfiles distintos.</p></section>
+
+<section><h2>Influencia del ambiente</h2>
+<p>En un puente húmedo de Santo Domingo, la lluvia, la humedad alta y la condensación pueden producir reoxidación rápida del acero recién granallado.</p>
+<ul>
+<li>Medir temperatura del aire, humedad relativa, punto de rocío y temperatura del acero. Como criterio usual, el acero debe estar al menos 3 °C sobre el punto de rocío; prevalece la ficha técnica de la pintura.</li>
+<li>Usar abrasivo seco y limpio, y aire comprimido sin agua ni aceite.</li>
+<li>Controlar sales solubles (por ejemplo, método Bresle, ISO 8502-6 y 8502-9) y lavar si superan el límite especificado.</li>
+<li>Aplicar el imprimante dentro de la ventana del fabricante y antes de que aparezca oxidación; si aparece, preparar de nuevo.</li>
+<li>Elegir un sistema de protección tolerante a la humedad prevista y compatible con el perfil. La contención evita que abrasivo y restos de pintura lleguen al entorno; verificar si la pintura antigua contiene plomo.</li>
+</ul>
+<p>Referencia citada en el enunciado: Ministerio de Transporte y Obras Públicas del Ecuador, limpieza con chorro abrasivo. Caso académico simulado, no es una cotización.</p></section>
+</main>
+<script>
+const G={com:[['A','Área (m²)',420],['min','Perfil mínimo (µm)',50],['max','Perfil máximo (µm)',75],['k','Contención y residuos (USD/m²)',1.15],['i','Inspección (USD/obra)',120]]};
+const of=(s,h,P,c,p,r)=>[['h'+s,'Perfil (µm)',h],['P'+s,'Productividad (m²/h)',P],['c'+s,'Consumo abrasivo (kg/m²)',c],['p'+s,'Precio abrasivo (USD/kg)',p],['r'+s,'Equipo y cuadrilla (USD/h)',r]];
+G.oa=of('a',42,18,12,.22,68);G.ob=of('b',62,14,9,.31,74);
+const $=id=>document.getElementById(id),f=n=>n.toFixed(2);
+for(const g in G)$(g).innerHTML=G[g].map(([id,t])=>`<label>${t}<input type="text" inputmode="decimal" id="${id}"></label>`).join('');
+const all=Object.values(G).flat();
+function sync(){for(const s of ['a','b']){const t=$('h'+s).value.replace(',','.');$('sh'+s).value=t;$('oh'+s).textContent=t}}
+for(const s of ['a','b'])$('sh'+s).addEventListener('input',e=>{$('h'+s).value=e.target.value});
+function calc(){
+ sync();
+ const v={},bad=[];
+ for(const [id,t] of all){
+  const e=$(id),s=e.value.trim().replace(',','.'),n=Number(s);
+  const zero=['k','i','pa','pb','ra','rb'].includes(id);
+  const okv=/^(\d+(\.\d*)?|\.\d+)$/.test(s)&&n<=1e7&&(zero?n>=0:n>0);
+  e.classList.toggle('e',!okv);
+  if(!okv)bad.push(t+(id.length===2?' de oferta '+id[1].toUpperCase():''));
+  v[id]=n;
+ }
+ if(!bad.length&&v.min>v.max)bad.push('el perfil mínimo no puede superar al máximo');
+ if(bad.length){
+  $('err').textContent='Revise: '+bad.join('; ')+'. Use números sin separador de miles; área, perfiles, productividad y consumo deben ser mayores que cero.';
+  $('res').innerHTML='<span class="bad">Selección bloqueada por datos no válidos.</span>';
+  $('tab').innerHTML=$('fig').innerHTML=$('sub').innerHTML='';return;
+ }
+ $('err').textContent='';
+ const O=['a','b'].map(s=>{
+  const t=v.A/v['P'+s],m=v.A*v['c'+s],abr=m*v['p'+s],eq=t*v['r'+s],cont=v.A*v.k,tot=abr+eq+cont+v.i;
+  const h=v['h'+s],why=[];
+  if(h<v.min||h>v.max)why.push('perfil fuera de rango');
+  if(!$('v'+s).checked)why.push('no cumple Sa 2½');
+  return{n:s.toUpperCase(),s,t,m,abr,eq,cont,tot,h,why};
+ });
+ const ok=O.filter(o=>!o.why.length),min=Math.min(...ok.map(o=>o.tot)),win=ok.filter(o=>o.tot-min<.005);
+ $('res').innerHTML=!ok.length?'<span class="bad">Selección bloqueada: ninguna oferta cumple.</span>':
+  `<span class="ok">${win.length>1?'Empate en costo entre A y B':'Seleccionar oferta '+win[0].n}: ${f(min)} USD</span>`;
+ const row=(t,fn)=>`<tr><td>${t}</td>${O.map(o=>`<td>${fn(o)}</td>`).join('')}</tr>`;
+ $('tab').innerHTML='<table><tr><th>Concepto</th><th>Oferta A</th><th>Oferta B</th></tr>'+
+  row('Horas efectivas (h)',o=>f(o.t))+row('Abrasivo (kg)',o=>f(o.m))+row('Abrasivo (USD)',o=>f(o.abr))+
+  row('Equipo y cuadrilla (USD)',o=>f(o.eq))+row('Contención y residuos (USD)',o=>f(o.cont))+row('Inspección (USD)',()=>f(v.i))+
+  row('<b>Total (USD)</b>',o=>'<b>'+f(o.tot)+'</b>')+
+  row('Estado',o=>o.why.length?`<span class="bad">Rechazada: ${o.why.join(', ')}</span>`:'<span class="ok">Admisible</span>')+'</table>';
+ $('sub').innerHTML=O.map(o=>`<p class="eq"><b>Oferta ${o.n}:</b> t = ${v.A}/${v['P'+o.s]} = ${f(o.t)} h; m = ${v.A}×${v['c'+o.s]} = ${f(o.m)} kg; C = ${f(o.m)}×${v['p'+o.s]} + ${f(o.t)}×${v['r'+o.s]} + ${v.A}×${v.k} + ${v.i} = ${f(o.tot)} USD</p>`).join('');
+ const top=Math.max(100,v.max,v.ha,v.hb)*1.1,y=n=>250-n/top*220;
+ $('fig').innerHTML=`<svg viewBox="0 0 500 280" role="img" aria-label="Perfil A ${v.ha} µm y B ${v.hb} µm; banda de ${v.min} a ${v.max} µm">
+ <rect x="50" y="${y(v.max)}" width="430" height="${y(v.min)-y(v.max)}" style="fill:var(--band)"/>`+
+ [v.min,v.max].map(n=>`<text x="4" y="${y(n)+4}">${n} µm</text><path d="M50 ${y(n)}H480" stroke="var(--ok)" stroke-dasharray="5"/>`).join('')+
+ O.map((o,j)=>{const x=110+j*200,c=o.h<v.min||o.h>v.max?'var(--bad)':'var(--ok)';
+  return `<rect x="${x}" y="${y(o.h)}" width="90" height="${250-y(o.h)}" style="fill:${c};opacity:.8"/><text x="${x+45}" y="${y(o.h)-6}" text-anchor="middle">${o.h} µm</text><text x="${x+45}" y="270" text-anchor="middle">Oferta ${o.n}: ${o.h<v.min?'bajo la banda':o.h>v.max?'sobre la banda':'dentro'}</text>`}).join('')+
+ '<path d="M50 250H480" stroke="currentColor"/></svg>';
+}
+function reset(){for(const [id,,d] of all)$(id).value=d;$('va').checked=$('vb').checked=true;calc()}
+$('rst').onclick=reset;
+$('s55').onclick=()=>{$('ha').value=55;calc()};
+document.addEventListener('input',calc);
+reset();
+</script>
+</body>
+</html>
